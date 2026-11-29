@@ -4,10 +4,6 @@ const KEYWORDS = {
   censor: [
     "profanity", "explicit", "nsfw", "porn", "pornography",
     "casino", "gambling", "betting", "gambling addiction"
-  ],
-  // Opening or rendering these phrases causes their tab to close.
-  closeTab: [
-    "pornhub", "xvideos", "onlyfans", "bet365", "stake.com"
   ]
 };
 

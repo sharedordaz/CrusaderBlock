@@ -27,16 +27,14 @@
 
     getKeywordSettings().then((result) => {
       const settings = result.keywordSettings || {};
-      censorWords = settings.censor === false
-        ? []
-        : (KEYWORDS.censor || []).concat(
-            settings.customWordsEnabled === true && Array.isArray(settings.censorCustom)
-              ? settings.censorCustom
-              : []
-          );
-      closeWords = settings.closeTab === false
-        ? []
-        : (KEYWORDS.closeTab || []).concat(Array.isArray(settings.closeTabCustom) ? settings.closeTabCustom : []);
+      const censoredWords = (KEYWORDS.censor || []).concat(
+        settings.customWordsEnabled === true && Array.isArray(settings.censorCustom)
+          ? settings.censorCustom
+          : []
+      );
+
+      censorWords = settings.censor === false ? [] : censoredWords;
+      closeWords = settings.closeTab === false ? [] : censoredWords;
 
       if (!checkAndCloseTab()) {
         censorText(document.body);
