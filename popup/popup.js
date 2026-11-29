@@ -98,6 +98,14 @@
         if (document.activeElement !== customDomainsEl) customDomainsEl.value = customDomains.join("\n");
         customDomainsEl.disabled = COOLDOWN_ENABLED && (cooldowns.customDomains || 0) > now;
 
+        const customWordsEl = document.getElementById("customWords");
+        const customWordsEnabledEl = document.getElementById("customWordsEnabled");
+        if (document.activeElement !== customWordsEl) {
+          const savedWords = Array.isArray(keywordSettings.censorCustom) ? keywordSettings.censorCustom : [];
+          customWordsEl.value = savedWords.join("\n");
+        }
+        customWordsEnabledEl.checked = keywordSettings.customWordsEnabled === true;
+
         updateCountdown(cooldowns);
       })
       .catch((error) => console.error("Could not load Crusader Block popup settings:", error));
@@ -132,6 +140,35 @@
         }).catch(() => {});
       }
     }).catch((error) => console.error("Could not save custom domains:", error));
+  }
+
+  /** Parses and saves custom blocked words while preserving built-in keyword censoring. */
+  function saveCustomWords() {
+    storageGet(["keywordSettings"]).then((saved) => {
+      const keywordSettings = { ...(saved.keywordSettings || {}) };
+      keywordSettings.censorCustom = document.getElementById("customWords").value
+        .split(/\n|,/)
+        .map((value) => value.trim().toLocaleLowerCase())
+        .filter(Boolean)
+        .filter((value, index, array) => array.indexOf(value) === index);
+
+      storageSet({ keywordSettings }).then(() => {
+        notifySettingsChanged();
+      }).catch((error) => console.error("Could not save custom words:", error));
+    }).catch((error) => console.error("Could not save custom words:", error));
+  }
+
+  /** Enables or disables only the custom word list. */
+  function setCustomWordsEnabled(enabled) {
+    storageGet(["keywordSettings"]).then((saved) => {
+      const keywordSettings = { ...(saved.keywordSettings || {}) };
+      keywordSettings.customWordsEnabled = enabled;
+
+      storageSet({ keywordSettings }).then(() => {
+        notifySettingsChanged();
+        load();
+      }).catch((error) => console.error("Could not update custom words:", error));
+    }).catch((error) => console.error("Could not update custom words:", error));
   }
 
   /** Activates immediately; queues deactivations until after the cooldown expires. */
@@ -190,6 +227,10 @@
   }
 
   document.getElementById("customDomains").addEventListener("change", saveCustomDomains);
+  document.getElementById("customWords").addEventListener("change", saveCustomWords);
+  document.getElementById("customWordsEnabled").addEventListener("change", (event) => {
+    setCustomWordsEnabled(event.target.checked);
+  });
 
   // Dev-only: lets you run resetCooldowns() from the popup console
   if (SHUTDOWN_COOLDOWN) {

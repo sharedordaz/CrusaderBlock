@@ -16,6 +16,10 @@
       customDomainsAria: "Dominios personalizados, uno por línea",
       customDomainsPlaceholder: "ejemplo.com\notro.ejemplo",
       blockCustom: "Bloquear dominios personalizados",
+      customWordsSummary: "Palabras bloqueadas personalizadas",
+      customWordsAria: "Palabras bloqueadas personalizadas, una por línea",
+      customWordsPlaceholder: "inapropiado\npalabra-a-bloquear",
+      blockCustomWords: "Bloquear palabras personalizadas",
       note: "Desactivar la protección inicia un tiempo de espera de 24 horas.",
       donate: "☕ Apoya el desarrollo de CrusaderBlock"
     },
@@ -35,6 +39,10 @@
       customDomainsAria: "Custom domains, one per line",
       customDomainsPlaceholder: "example.com\nanother.example",
       blockCustom: "Block custom domains",
+      customWordsSummary: "Custom blocked words",
+      customWordsAria: "Custom blocked words, one per line",
+      customWordsPlaceholder: "inappropriate\nword-to-block",
+      blockCustomWords: "Block custom words",
       note: "Turning protection off starts a 24-hour cooldown.",
       donate: "☕ Support the development of CrusaderBlock"
     },
@@ -54,6 +62,10 @@
       customDomainsAria: "Domínios personalizados, um por linha",
       customDomainsPlaceholder: "exemplo.com\noutro.exemplo",
       blockCustom: "Bloquear domínios personalizados",
+      customWordsSummary: "Palavras bloqueadas personalizadas",
+      customWordsAria: "Palavras bloqueadas personalizadas, uma por linha",
+      customWordsPlaceholder: "inapropriado\npalavra-a-bloquear",
+      blockCustomWords: "Bloquear palavras personalizadas",
       note: "Desativar a proteção inicia um tempo de espera de 24 horas.",
       donate: "☕ Apoie o desenvolvimento do CrusaderBlock"
     },
@@ -73,6 +85,10 @@
       customDomainsAria: "自定义域名，每行一个",
       customDomainsPlaceholder: "example.com\nanother.example",
       blockCustom: "屏蔽自定义域名",
+      customWordsSummary: "自定义屏蔽词",
+      customWordsAria: "自定义屏蔽词，每行一个",
+      customWordsPlaceholder: "不适当内容\n要屏蔽的词",
+      blockCustomWords: "屏蔽自定义词",
       note: "关闭保护将启动24小时冷却时间。",
       donate: "☕ 支持 CrusaderBlock 的开发"
     },
@@ -92,6 +108,10 @@
       customDomainsAria: "Пользовательские домены, по одному в строке",
       customDomainsPlaceholder: "example.com\nanother.example",
       blockCustom: "Блокировать свои домены",
+      customWordsSummary: "Пользовательские запрещённые слова",
+      customWordsAria: "Пользовательские запрещённые слова, по одному в строке",
+      customWordsPlaceholder: "неуместное\nслово-для-блокировки",
+      blockCustomWords: "Блокировать свои слова",
       note: "Отключение защиты запускает 24-часовую задержку.",
       donate: "☕ Поддержать разработку CrusaderBlock"
     }

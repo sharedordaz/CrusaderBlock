@@ -50,6 +50,19 @@
       </label>
     </details>
 
+    <details>
+      <summary data-i18n="customWordsSummary">Custom blocked words</summary>
+      <textarea id="customWords" rows="3"
+                data-i18n-aria="customWordsAria"
+                data-i18n-placeholder="customWordsPlaceholder"
+                aria-label="Custom blocked words, one per line"
+                placeholder="inappropriate&#10;word-to-block"></textarea>
+      <label class="option custom-enable">
+        <span data-i18n="blockCustomWords">Block custom words</span>
+        <input type="checkbox" id="customWordsEnabled">
+      </label>
+    </details>
+
     <p class="note" data-i18n="note">Turning protection off starts a 24-hour cooldown.</p>
 
     <footer class="donate-footer">

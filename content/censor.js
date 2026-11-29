@@ -29,7 +29,11 @@
       const settings = result.keywordSettings || {};
       censorWords = settings.censor === false
         ? []
-        : (KEYWORDS.censor || []).concat(Array.isArray(settings.censorCustom) ? settings.censorCustom : []);
+        : (KEYWORDS.censor || []).concat(
+            settings.customWordsEnabled === true && Array.isArray(settings.censorCustom)
+              ? settings.censorCustom
+              : []
+          );
       closeWords = settings.closeTab === false
         ? []
         : (KEYWORDS.closeTab || []).concat(Array.isArray(settings.closeTabCustom) ? settings.closeTabCustom : []);
