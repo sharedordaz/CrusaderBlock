@@ -9,8 +9,9 @@
     // Continue normal keyword processing if the protected URL cannot be detected.
   }
 
-  let censorWords = [];
-  let closeWords = [];
+  let censorEnabled = true;
+  let closeTabsEnabled = true;
+  let wordFilter = null;
 
   /** Reads storage consistently in Chromium and Firefox. */
   function getKeywordSettings() {
@@ -21,23 +22,27 @@
   /** Escapes regular-expression characters so keyword text is matched literally. */
   const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-  /** Loads censor and tab-closing keywords, then applies them to the current page. */
+  /** Loads censor settings and builds the unified multilingual keyword filter. */
   function refreshWords() {
     if (!browserApi.storage?.local) return;
 
     getKeywordSettings().then((result) => {
       const settings = result.keywordSettings || {};
-      const censoredWords = (KEYWORDS.censor || []).concat(
+      censorEnabled = settings.censor !== false;
+      closeTabsEnabled = settings.closeTab !== false;
+
+      const sourceWords = (KEYWORDS.censor || []).concat(
         settings.customWordsEnabled === true && Array.isArray(settings.censorCustom)
           ? settings.censorCustom
           : []
       );
 
-      censorWords = settings.censor === false ? [] : censoredWords;
-      closeWords = settings.closeTab === false ? [] : censoredWords;
+      wordFilter = globalThis.WORD_FILTER
+        ? globalThis.WORD_FILTER.create(sourceWords)
+        : new globalThis.WordFilterMiddleware(sourceWords);
 
       if (!checkAndCloseTab()) {
-        censorText(document.body);
+        if (censorEnabled) censorText(document.body);
       }
     }).catch((error) => console.error("Could not load Crusader Block keyword settings:", error));
   }
@@ -62,17 +67,17 @@
     }) || "";
   }
 
-  /** Checks the page title and body for blocked phrases and closes the tab if matched. */
+  /** Checks the page title and body for any unified multilingual blocked word. */
   function checkAndCloseTab() {
-    if (!closeWords.length) return false;
+    if (!closeTabsEnabled || !wordFilter) return false;
 
-    const matchedTitle = findBlockedPhrase(document.title, closeWords);
+    const matchedTitle = wordFilter.findMatch(document.title);
     if (matchedTitle) {
       browserApi.runtime.sendMessage({ type: "CLOSE_TAB", reason: matchedTitle });
       return true;
     }
 
-    const matchedBody = findBlockedPhrase(document.body?.innerText || "", closeWords);
+    const matchedBody = wordFilter.findMatch(document.body?.innerText || "");
     if (matchedBody) {
       browserApi.runtime.sendMessage({ type: "CLOSE_TAB", reason: matchedBody });
       return true;
@@ -83,15 +88,8 @@
 
   /** Replaces matching text nodes inside root with ASCII bricks. */
   function censorText(root) {
-    if (!root) return;
+    if (!root || !censorEnabled || !wordFilter) return;
 
-    const censorRegex = censorWords
-      .map((word) => escapeRegex(String(word).trim()))
-      .filter(Boolean)
-      .join("|");
-    if (!censorRegex) return;
-
-    const re = new RegExp(censorRegex, "gi");
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode(node) {
         if (!node.nodeValue || !node.parentElement) return NodeFilter.FILTER_REJECT;
@@ -106,10 +104,8 @@
     while (walker.nextNode()) nodes.push(walker.currentNode);
 
     for (const node of nodes) {
-      if (re.test(node.nodeValue)) {
-        re.lastIndex = 0;
-        node.nodeValue = node.nodeValue.replace(re, (match) => "█".repeat(match.length));
-      }
+      const censored = wordFilter.process(node.nodeValue);
+      if (censored !== node.nodeValue) node.nodeValue = censored;
     }
   }
 
