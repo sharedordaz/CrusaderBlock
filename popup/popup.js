@@ -66,6 +66,8 @@
               if (id === "customDomains" && Array.isArray(saved.pendingCustomDomains)) {
                 customDomains = saved.pendingCustomDomains;
                 clearPendingDomains = true;
+              } else if (id === "customWords") {
+                keywordSettings.customWordsEnabled = false;
               } else if (CONTROLS[id]) {
                 const cfg = CONTROLS[id];
                 if (cfg.group === "domainSettings") domainSettings[cfg.key] = false;
@@ -105,6 +107,7 @@
           customWordsEl.value = savedWords.join("\n");
         }
         customWordsEnabledEl.checked = keywordSettings.customWordsEnabled === true;
+        customWordsEnabledEl.disabled = COOLDOWN_ENABLED && (cooldowns.customWords || 0) > now;
 
         updateCountdown(cooldowns);
       })
@@ -160,14 +163,23 @@
 
   /** Enables or disables only the custom word list. */
   function setCustomWordsEnabled(enabled) {
-    storageGet(["keywordSettings"]).then((saved) => {
-      const keywordSettings = { ...(saved.keywordSettings || {}) };
-      keywordSettings.customWordsEnabled = enabled;
+    storageGet(["keywordSettings", "cooldowns"]).then((saved) => {
+      const cooldowns = { ...(saved.cooldowns || {}) };
+      if (COOLDOWN_ENABLED && (cooldowns.customWords || 0) > Date.now()) return;
 
-      storageSet({ keywordSettings }).then(() => {
-        notifySettingsChanged();
-        load();
-      }).catch((error) => console.error("Could not update custom words:", error));
+      const keywordSettings = { ...(saved.keywordSettings || {}) };
+      if (enabled || !COOLDOWN_ENABLED) {
+        keywordSettings.customWordsEnabled = enabled;
+        delete cooldowns.customWords;
+        storageSet({ keywordSettings, cooldowns }).then(() => {
+          notifySettingsChanged();
+          load();
+        }).catch((error) => console.error("Could not update custom words:", error));
+      } else {
+        keywordSettings.customWordsEnabled = true;
+        cooldowns.customWords = Date.now() + COOLDOWN_MS;
+        storageSet({ keywordSettings, cooldowns }).then(load).catch((error) => console.error("Could not update custom words:", error));
+      }
     }).catch((error) => console.error("Could not update custom words:", error));
   }
 

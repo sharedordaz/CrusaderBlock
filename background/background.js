@@ -158,6 +158,8 @@ if (typeof importScripts === "function") {
         if (id === "customDomains" && Array.isArray(saved.pendingCustomDomains)) {
           customDomains = saved.pendingCustomDomains;
           clearPendingDomains = true;
+        } else if (id === "customWords") {
+          keywordSettings.customWordsEnabled = false;
         } else if (id === "keywordCensor") {
           keywordSettings.censor = false;
         } else if (id === "closeTabs") {
