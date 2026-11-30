@@ -57,5 +57,6 @@ const DEFAULT_DOMAIN_SETTINGS = {
   youtube: false,
   gambling: false,
   piracy: false,
-  custom: false
+  custom: false,
+  blockIframes: false
 };

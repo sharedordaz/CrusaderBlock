@@ -13,6 +13,7 @@ if (typeof importScripts === "function") {
   let gamblingBlocklistDomains = new Set();
   let gamblingBlocklistLoaded = false;
   let readyPromise = null;
+  let blockIframes = false;
 
   /** Calls a Chrome callback API or Firefox Promise API consistently. */
   function storageGet(keys) {
@@ -146,6 +147,7 @@ if (typeof importScripts === "function") {
     ]);
 
     const domainSettings = { adult: true, ...(saved.domainSettings || {}) };
+    blockIframes = domainSettings.blockIframes === true;
     const keywordSettings = { ...(saved.keywordSettings || {}) };
     let customDomains = saved.customDomains || [];
     const cooldowns = { ...(saved.cooldowns || {}) };
@@ -238,8 +240,11 @@ if (typeof importScripts === "function") {
 
   // Fires as soon as navigation begins for both the main page and embedded iframes.
   if (browserApi.webNavigation?.onBeforeNavigate) {
-    browserApi.webNavigation.onBeforeNavigate.addListener((details) => {
-      checkAndBlockTab(details.tabId, details.url);
+    browserApi.webNavigation.onBeforeNavigate.addListener(async (details) => {
+      await ensureReady();
+      if (details.frameId === 0 || blockIframes) {
+        checkAndBlockTab(details.tabId, details.url);
+      }
     });
   }
 

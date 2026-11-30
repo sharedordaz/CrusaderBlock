@@ -8,5 +8,6 @@ const CONTROLS = {
   streamingPlatforms: { group: "domainSettings",  key: "streamingPlatforms", defaultOn: false },
   custom:             { group: "domainSettings",  key: "custom",             defaultOn: false },
   keywordCensor:      { group: "keywordSettings", key: "censor",             defaultOn: true  },
-  closeTabs:          { group: "keywordSettings", key: "closeTab",           defaultOn: true  }
+  closeTabs:          { group: "keywordSettings", key: "closeTab",           defaultOn: true  },
+  blockIframes:       { group: "domainSettings",  key: "blockIframes",       defaultOn: false }
 };
