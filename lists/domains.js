@@ -162,6 +162,28 @@ const DOMAIN_GROUPS = {
     "verpelis.top", "pelisflix.li", "pelisforte.se",
     "miradetodo.co", "inkapelis.me", "zoowoman.website",
 
+
+    // Servidores de Video / Reproductores Embed (Piratería)
+    "streamtape.com", "streamtape.to", "streamtape.net", "shavetape.cash",
+    "doodstream.com", "dood.to", "dood.so", "dood.la", "dood.ws", "dood.pm", "dood.wf", "dood.re", "ds2play.com",
+    "voe.sx", "voe-unblock.com",
+    "filemoon.sx", "filemoon.to", "filemoon.in",
+    "streamwish.to", "streamwish.com", "wishfast.top", "awish.pro", "dwish.pro", "sfastwish.com",
+    "mixdrop.co", "mixdrop.to", "mixdrop.sx", "mixdrop.ag", "mixdrop.ch",
+    "vidhide.com", "vidhidepro.com", "vidhidevip.com",
+    "vidsrc.to", "vidsrc.me", "vidsrc.xyz", "vidsrc.in", "vidsrc.pm", "vidsrc.net",
+    "superembed.stream", "multiembed.mov", "2embed.cc", "2embed.org", "embedsu.com",
+    "upstream.to", "vidoza.net", "vidoza.co",
+    "uqload.to", "uqload.co", "uqload.net", "uqload.ws",
+    "netu.tv", "hqq.tv", "hqq.to", "waaw.to", "waaw.ac",
+    "fembed.com", "fembed.net", "feurl.com", "vanfem.com",
+    "filelions.to", "filelions.live", "filelions.online", "vidmoly.to", "vidmoly.me",
+    "streamlare.com", "streamsb.net", "sbfull.com", "sbembed.com", "watchsb.com",
+    "mp4upload.com", "yourupload.com", "sendvid.com", "vidcloud9.com", "vidstreaming.io",
+    "goodstream.one", "goodstream.uno", "lulustream.com", "luluvdo.com",
+    "streamhub.to", "drop.download", "hexupload.net", "megaup.net",
+    "pelisplus.icu", "plusto.link", "embed69.org", "xupalace.org",
+
     // Películas y Series Streaming (Inglés / Global)
     "fmovies.to", "fmoviesz.to", "fmovies24.to",
     "123moviesfree.net", "ww4.123moviesfree.net", "123movies.sc",
