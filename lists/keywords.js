@@ -33,6 +33,19 @@ const KEYWORDS = {
     "chocho", "puta", "putas", "zorra", "trío sexual", "trio sexual",
     "orgía", "orgia", "consolador", "vibrador", "lubricante sexual",
 
+    // Actrices y actores de la industria para adultos (Global / Hispano)
+    "mia khalifa", "lana rhoades", "riley reid", "abella danger", "mia malkova",
+    "angela white", "eva elfie", "lisa ann", "brandi love", "sasha grey",
+    "asa akira", "dani daniels", "nicole aniston", "madison ivy", "leah gotti",
+    "adriana chechik", "sweetie fox", "autumn falls", "emily willis", "valentina nappi",
+    "kendra lust", "cory chase", "chloe surreal", "gina valentina", "elsajean", "elsa jean",
+    "piper perri", "violet myers", "karlee grey", "gabbie carter", "blake blossom",
+    "johnny sins", "jordi el niño polla", "jordi enp", "nacho vidal", "rocco siffredi",
+    "manuel ferrara", "danny d", "keiran lee", "lexington steele", "james deen",
+    "alex marin", "alex marín", "mia marin", "mia marín", "giselle montes",
+    "yamileth ramirez", "karely ruiz", "esperanza gomez", "esperanza gómez",
+    "apolonia lapiedra", "amarna miller", "celia blanco", "lucia lapiedra",
+
     // Apuestas / Gambling (Existentes)
     "casino", "gambling", "betting", "gambling addiction"
   ]
