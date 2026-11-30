@@ -130,6 +130,85 @@ const DOMAIN_GROUPS = {
     "disneyplus.com",
     "max.com"
   ],
+  piracy: [
+    // Torrents (Globales)
+    "thepiratebay.org", "www.thepiratebay.org", "tpb.party",
+    "1337x.to", "www.1337x.to", "1337x.st",
+    "yts.mx", "www.yts.mx", "yts.lt", "yify-movies.net",
+    "torrentgalaxy.to", "tgx.rs",
+    "limetorrents.lol", "limetorrents.pro",
+    "eztvx.to", "eztv.re",
+    "rutracker.org", "www.rutracker.org",
+    "nyaa.si", "www.nyaa.si",
+    "torlock.com", "www.torlock.com",
+    "torrentdownloads.pro",
+    "kickasstorrents.to", "katcr.to",
+    "rarbgproxy.to", "rargb.to",
+    "solidtorrents.to",
+    "ext.to",
+    "mejortorrent.wtf", "mejortorrentt.net",
+    "dontorrent.org", "dontorrent.app",
+    "elitetorrent.com", "www.elitetorrent.com",
+
+    // Películas y Series Streaming (Español / Latino)
+    "cuevana.biz", "cuevana3.eu", "cuevana3.ch", "cuevana3.me", "cuevana8.com",
+    "pelisplus.to", "pelisplushd.nz", "pelisplus.lat",
+    "gnula.nu", "gnula.se", "www.gnula.nu",
+    "repelis.id", "repelisplus.lat", "repelishd.city",
+    "hdfull.sbs", "hdfull.org", "hdfull.io",
+    "poseidonhd2.co", "poseidonhd.org",
+    "pelispedia.is", "pelispedia.mov",
+    "serieslan.com", "www.serieslan.com",
+    "verpelis.top", "pelisflix.li", "pelisforte.se",
+    "miradetodo.co", "inkapelis.me", "zoowoman.website",
+
+    // Películas y Series Streaming (Inglés / Global)
+    "fmovies.to", "fmoviesz.to", "fmovies24.to",
+    "123moviesfree.net", "ww4.123moviesfree.net", "123movies.sc",
+    "soap2day.to", "soap2day.rs", "soap2dayx.to",
+    "putlocker.sb", "putlocker.pe", "putlocker.vip",
+    "solarmovie.pe", "solarmovie.to",
+    "yesmovies.ag", "yesmovies.mn",
+    "gomovies.sx", "gomovies.gg",
+    "hurawatch.cc", "hurawatch.bz",
+    "lookmovie2.to", "lookmovie.io",
+    "flixhq.to", "flixtor.to", "sflix.to",
+    "myflixerz.to", "moviesjoy.is", "bflix.gg",
+    "watchseries.id", "swatchseries.is",
+
+    // Anime (Streaming / Descarga)
+    "animeflv.net", "www3.animeflv.net",
+    "jkanime.net", "www.jkanime.net",
+    "tioanime.com", "www.tioanime.com",
+    "monoschinos2.com", "monoschinos2.net",
+    "animefenix.tv", "veranime.top",
+    "hianime.to", "aniwave.to", "9animetv.to",
+    "gogoanime3.co", "anitaku.to", "zoro.to",
+
+    // Descarga Directa, Juegos, Software y Libros (Warez)
+    "fitgirl-repacks.site", "www.fitgirl-repacks.site",
+    "dodi-repacks.site", "www.dodi-repacks.site",
+    "elamigos.site", "www.elamigos.site",
+    "skidrowreloaded.com", "www.skidrowreloaded.com",
+    "igg-games.com", "www.igg-games.com",
+    "steamunlocked.net", "steamrip.com",
+    "pivigames.blog", "gamestorrents.fm",
+    "compucalitv.com", "www.compucalitv.com",
+    "identi.io", "www.identi.io",
+    "intercambiosvirtuales.org", "www.intercambiosvirtuales.org",
+    "artistapirata.com", "www.artistapirata.com",
+    "getintopc.com", "www.getintopc.com",
+    "filecr.com", "www.filecr.com",
+    "libgen.is", "libgen.rs", "libgen.li",
+    "annas-archive.org", "www.annas-archive.org",
+    "z-lib.gs", "singlelogin.re",
+
+    // Deportes Pirata (Streaming)
+    "rojadirecta.me", "rojadirectaenvivo.pl",
+    "pirlotv.fr", "pirlotv.pl",
+    "tarjetarojaenvivo.lat", "futbollibre.net", "librefutboltv.com",
+    "streameast.to", "thestreameast.to", "crackstreams.biz"
+  ],
   custom: []
 };
 
