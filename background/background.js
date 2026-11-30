@@ -236,12 +236,10 @@ if (typeof importScripts === "function") {
     }
   }
 
-  // Fires as soon as navigation begins (replaces blocking webRequest in Chromium MV3).
+  // Fires as soon as navigation begins for both the main page and embedded iframes.
   if (browserApi.webNavigation?.onBeforeNavigate) {
     browserApi.webNavigation.onBeforeNavigate.addListener((details) => {
-      if (details.frameId === 0) {
-        checkAndBlockTab(details.tabId, details.url);
-      }
+      checkAndBlockTab(details.tabId, details.url);
     });
   }
 
