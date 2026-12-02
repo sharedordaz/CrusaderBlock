@@ -20,10 +20,9 @@
   "background": {
     "service_worker": "background/background.js",
     "scripts": [
-      "lists/domains.js",
-      "lists/keywords.js",
       "background/background.js"
-    ]
+    ],
+    "type": "module"
   },
   "content_scripts": [
     {
@@ -31,11 +30,23 @@
       "js": [
         "lists/keywords.js",
         "content/wordsTranslator.js",
+        "content/text-censor.js",
+        "content/iframe-blocker.js",
+        "content/dom-observer.js",
         "content/censor.js"
       ],
       "run_at": "document_idle",
       "all_frames": true
-    
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "iframe/iframe_blocked.html",
+        "iframe/iframe_blocked.css",
+        "assets/*"
+      ],
+      "matches": ["<all_urls>"]
     }
   ],
   "action": {

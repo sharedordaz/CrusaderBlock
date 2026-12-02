@@ -1,4 +1,4 @@
-const CONTROLS = {
+globalThis.CONTROLS = {
   social:             { group: "domainSettings",  key: "social",             defaultOn: false },
   youtube:            { group: "domainSettings",  key: "youtube",            defaultOn: false },
   gambling:           { group: "domainSettings",  key: "gambling",           defaultOn: false },

@@ -1,5 +1,4 @@
-// Domain groups used by the background request blocker.
-const DOMAIN_GROUPS = {
+export const DOMAIN_GROUPS = {
   social: [
     // Occidentales / Globales
     "facebook.com", "www.facebook.com",
