@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crusader Block — Iframe blocked</title>
+  <link rel="stylesheet" href="iframe_blocked.css">
+</head>
+<body>
+  <main class="card" role="alert">
+    <h1>Iframe blocked</h1>
+    <p id="host">Blocked by Crusader Block</p>
+    <img src="../assets/swordNightTransparent.svg" aria-hidden="true" alt="Crusader Door" />
+  </main>
+  <script>
+    const host = new URL(location.href).searchParams.get("host");
+    if (host) document.getElementById("host").textContent = `Blocked domain: ${host}`;
+  </script>
+</body>
+</html>
