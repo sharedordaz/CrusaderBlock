@@ -3,13 +3,26 @@
 
   ns.startDomObserver = function (getState) {
     const observer = new MutationObserver((mutations) => {
-      const { wordFilter, censorEnabled, closeTabsEnabled, blockIframesEnabled, blockAllIframesEnabled } =
-        getState();
+      const {
+        wordFilter,
+        censorEnabled,
+        closeTabsEnabled,
+        blockIframesEnabled,
+        blockAllIframesEnabled,
+        blockImagesEnabled,
+        blockVideosEnabled
+      } = getState();
 
       if (ns.checkAndCloseTab(wordFilter, closeTabsEnabled)) return;
 
       ns.scanIframes(blockIframesEnabled, blockAllIframesEnabled);
 
+      if (blockImagesEnabled || blockVideosEnabled) {
+          ns.scanMedia(document, {
+          blockImages: blockImagesEnabled,
+          blockVideos: blockVideosEnabled
+          });
+      }
       for (const mutation of mutations) {
         if (mutation.type === "characterData") {
           ns.censorText(mutation.target.parentElement || mutation.target, wordFilter, censorEnabled);

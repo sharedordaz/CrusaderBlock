@@ -32,6 +32,7 @@
         "content/wordsTranslator.js",
         "content/text-censor.js",
         "content/iframe-blocker.js",
+        "content/media-blocker.js",
         "content/dom-observer.js",
         "content/censor.js"
       ],

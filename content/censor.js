@@ -15,6 +15,8 @@
     closeTabsEnabled: true,
     blockIframesEnabled: false,
     blockAllIframesEnabled: false,
+    blockImagesEnabled: false,
+    blockVideosEnabled: false,
     wordFilter: null
   };
 
@@ -48,6 +50,13 @@
         state.censorEnabled = keywordSettings.censor !== false;
         state.closeTabsEnabled = keywordSettings.closeTab !== false;
         state.wordFilter = buildWordFilter(keywordSettings);
+        state.blockImagesEnabled = domainSettings.blockImages === true;
+        state.blockVideosEnabled = domainSettings.blockVideos === true;
+
+        ns.scanMedia(document, {
+          blockImages: state.blockImagesEnabled,
+          blockVideos: state.blockVideosEnabled
+        });
 
         if (!ns.checkAndCloseTab(state.wordFilter, state.closeTabsEnabled)) {
           if (state.censorEnabled) {

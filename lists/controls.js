@@ -10,5 +10,7 @@ globalThis.CONTROLS = {
   keywordCensor:      { group: "keywordSettings", key: "censor",             defaultOn: true  },
   closeTabs:          { group: "keywordSettings", key: "closeTab",           defaultOn: true  },
   blockIframes:       { group: "domainSettings",  key: "blockIframes",       defaultOn: false },
-  blockAllIframes:    { group: "domainSettings",  key: "blockAllIframes",    defaultOn: false }
+  blockAllIframes:    { group: "domainSettings",  key: "blockAllIframes",    defaultOn: false },
+  blockImages:        { group: "domainSettings",  key: "blockImages",        defaultOn: false },
+  blockVideos:        { group: "domainSettings",  key: "blockVideos",        defaultOn: false }
 };
