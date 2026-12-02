@@ -1,0 +1,21 @@
+ * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; }
+    body {
+      display: grid;
+      place-items: center;
+      padding: 12px;
+      background: #0f1115;
+      color: #f3f4f6;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .card {
+      max-width: 420px;
+      width: 100%;
+      padding: 16px;
+      text-align: center;
+      border: 1px solid #30343d;
+      border-radius: 10px;
+      background: #181c24;
+    }
+    h1 { margin: 0 0 6px; font-size: 18px; }
+    p { margin: 0; color: #cbd0da; font-size: 13px; word-break: break-word; }
