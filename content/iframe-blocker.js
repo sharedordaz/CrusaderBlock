@@ -27,9 +27,9 @@
   function createFallbackBlockedFrame(host) {
     const card = document.createElement("div");
     card.style.cssText =
-      "width:100%;height:100%;min-height:160px;display:grid;place-items:center;padding:16px;" +
-      "text-align:center;background:#181c24;color:#f3f4f6;font-family:system-ui,sans-serif;" +
-      "border:1px solid #30343d;border-radius:10px;box-sizing:border-box";
+      "width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;" +
+      "padding:16px;text-align:center;background:#181c24;color:#f3f4f6;font-family:system-ui,sans-serif;" +
+      "border:1px solid #ef4444;border-radius:10px;box-sizing:border-box;overflow:hidden";
 
     const heading = document.createElement("strong");
     heading.textContent = "Iframe blocked";
@@ -67,6 +67,32 @@
     }
   }
 
+  /** Mide el tamaño real en pantalla del iframe antes de quitarlo del DOM. */
+  function copyIframeDimensions(iframe, placeholder) {
+    const rect = iframe.getBoundingClientRect();
+    const computed = getComputedStyle(iframe);
+
+    const width =
+      rect.width > 0
+        ? `${rect.width}px`
+        : iframe.style.width || (iframe.width ? `${iframe.width}px` : "100%");
+
+    const height =
+      rect.height > 0
+        ? `${rect.height}px`
+        : iframe.style.height || (iframe.height ? `${iframe.height}px` : "240px");
+
+    placeholder.style.width = width;
+    placeholder.style.height = height;
+    placeholder.style.minWidth = width;
+    placeholder.style.minHeight = height;
+    placeholder.style.maxWidth = "100%";
+    placeholder.style.display = computed.display === "inline" ? "inline-block" : computed.display || "block";
+    placeholder.style.boxSizing = "border-box";
+    placeholder.style.overflow = "hidden";
+    placeholder.style.margin = computed.margin;
+  }
+
   function replaceIframe(iframe) {
     if (!iframe?.isConnected || iframe.dataset?.crusaderBlocked === "true") return;
 
@@ -74,14 +100,8 @@
     placeholder.dataset.crusaderBlocked = "true";
     placeholder.setAttribute("role", "alert");
 
-    const computed = getComputedStyle(iframe);
-    placeholder.style.width =
-      computed.width && computed.width !== "auto" ? computed.width : (iframe.width ? `${iframe.width}px` : "100%");
-    placeholder.style.height =
-      computed.height && computed.height !== "auto" ? computed.height : (iframe.height ? `${iframe.height}px` : "240px");
-    placeholder.style.maxWidth = "100%";
-    placeholder.style.display = "block";
-    placeholder.style.overflow = "hidden";
+    // 1. Medir ANTES de reemplazar el iframe
+    copyIframeDimensions(iframe, placeholder);
 
     const host = getIframeHost(iframe);
     const shadow = placeholder.attachShadow({ mode: "open" });
@@ -95,6 +115,15 @@
       if (!placeholder.isConnected) return;
 
       shadow.replaceChildren();
+
+      // Forzar que el contenedor interno siempre llene el 100% del Shadow DOM
+      const baseStyle = document.createElement("style");
+      baseStyle.textContent = `
+        :host { display: block; width: 100%; height: 100%; }
+        main { width: 100% !important; height: 100% !important; max-width: none !important; box-sizing: border-box; }
+      `;
+      shadow.appendChild(baseStyle);
+
       if (css) {
         const style = document.createElement("style");
         style.textContent = css;
@@ -128,7 +157,6 @@
     }
   };
 
-  /** Escanea todos los iframes actuales según las banderas activas (elimina la duplicación). */
   ns.scanIframes = function (blockIframesEnabled, blockAllIframesEnabled) {
     if (blockAllIframesEnabled) {
       document.querySelectorAll("iframe").forEach(replaceIframe);
