@@ -238,11 +238,28 @@ if (typeof importScripts === "function") {
     }
   }
 
+  /** Reports whether a URL belongs to an active blocked domain. */
+  function isUrlBlocked(url) {
+    if (!url || !url.startsWith("http")) return false;
+
+    let hostname;
+    try {
+      hostname = new URL(url).hostname;
+    } catch {
+      return false;
+    }
+
+    for (const domain of activeDomains) {
+      if (matchesDomain(hostname, domain)) return true;
+    }
+    return false;
+  }
+
   // Fires as soon as navigation begins for both the main page and embedded iframes.
   if (browserApi.webNavigation?.onBeforeNavigate) {
     browserApi.webNavigation.onBeforeNavigate.addListener(async (details) => {
       await ensureReady();
-      if (details.frameId === 0 || blockIframes) {
+      if (details.frameId === 0) {
         checkAndBlockTab(details.tabId, details.url);
       }
     });
@@ -258,6 +275,13 @@ if (typeof importScripts === "function") {
 
   // Handle popup setting updates and requests from content scripts to close tabs.
   browserApi.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    if (message?.type === "CHECK_IFRAME") {
+      ensureReady().then(() => {
+        sendResponse?.({ blocked: isUrlBlocked(message.url) });
+      }).catch(() => sendResponse?.({ blocked: false }));
+      return true;
+    }
+
     if (message?.type === "UPDATE_SETTINGS") {
       readyPromise = refreshDomains();
       sendResponse?.({ ok: true });

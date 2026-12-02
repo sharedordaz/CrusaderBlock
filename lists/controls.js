@@ -9,5 +9,6 @@ const CONTROLS = {
   custom:             { group: "domainSettings",  key: "custom",             defaultOn: false },
   keywordCensor:      { group: "keywordSettings", key: "censor",             defaultOn: true  },
   closeTabs:          { group: "keywordSettings", key: "closeTab",           defaultOn: true  },
-  blockIframes:       { group: "domainSettings",  key: "blockIframes",       defaultOn: false }
+  blockIframes:       { group: "domainSettings",  key: "blockIframes",       defaultOn: false },
+  blockAllIframes:    { group: "domainSettings",  key: "blockAllIframes",    defaultOn: false }
 };

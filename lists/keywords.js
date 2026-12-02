@@ -58,5 +58,6 @@ const DEFAULT_DOMAIN_SETTINGS = {
   gambling: false,
   piracy: false,
   custom: false,
-  blockIframes: false
+  blockIframes: false,
+  blockAllIframes: false
 };
