@@ -2,7 +2,9 @@
   "manifest_version": 3,
   "name": "Cruzader Block",
   "version": "1.0.0",
-  "description": "Bloqueador de dominios y palabras clave con censura ASCII y retraso de 24h.",
+  "description": "Bloqueadorh de dominios y palabras clave con censura ASCII y retraso de 24h.",
+  "author": "Shared Ordaz - Bashee Technologies",
+  "homepage_url": "https://github.com/sharedordaz/CrusaderBlock",
   "icons": {
     "16": "assets/logo.png",
     "48": "assets/logo.png",
