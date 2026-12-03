@@ -87,7 +87,8 @@
     placeholder.style.minWidth = width;
     placeholder.style.minHeight = height;
     placeholder.style.maxWidth = "100%";
-    placeholder.style.display = computed.display === "inline" ? "inline-block" : computed.display || "block";
+    placeholder.style.display =
+      computed.display === "inline" ? "inline-block" : computed.display || "block";
     placeholder.style.boxSizing = "border-box";
     placeholder.style.overflow = "hidden";
     placeholder.style.margin = computed.margin;
@@ -100,7 +101,6 @@
     placeholder.dataset.crusaderBlocked = "true";
     placeholder.setAttribute("role", "alert");
 
-    // 1. Medir ANTES de reemplazar el iframe
     copyIframeDimensions(iframe, placeholder);
 
     const host = getIframeHost(iframe);
@@ -116,7 +116,6 @@
 
       shadow.replaceChildren();
 
-      // Forzar que el contenedor interno siempre llene el 100% del Shadow DOM
       const baseStyle = document.createElement("style");
       baseStyle.textContent = `
         :host { display: block; width: 100%; height: 100%; }
@@ -136,10 +135,14 @@
         if (card) {
           card.querySelectorAll("img").forEach((img) => {
             const relative = img.getAttribute("src");
-            if (relative) img.src = browserApi.runtime.getURL(relative.replace(/^\.\.\//, ""));
+            if (relative) {
+              img.src = browserApi.runtime.getURL(relative.replace(/^\.\.\//, ""));
+            }
           });
           const hostText = card.querySelector("#host");
-          if (hostText) hostText.textContent = host ? `Blocked domain: ${host}` : "Blocked by Crusader Block";
+          if (hostText) {
+            hostText.textContent = host ? `Blocked domain: ${host}` : "Blocked by Crusader Block";
+          }
           shadow.appendChild(card);
           return;
         }
@@ -157,11 +160,17 @@
     }
   };
 
-  ns.scanIframes = function (blockIframesEnabled, blockAllIframesEnabled) {
+  ns.scanIframes = function (blockIframesEnabled, blockAllIframesEnabled, root = document) {
+    if (!root?.querySelectorAll) return;
+
+    const iframes = root.tagName === "IFRAME"
+      ? [root]
+      : Array.from(root.querySelectorAll("iframe"));
+
     if (blockAllIframesEnabled) {
-      document.querySelectorAll("iframe").forEach(replaceIframe);
+      iframes.forEach(replaceIframe);
     } else if (blockIframesEnabled) {
-      document.querySelectorAll("iframe").forEach(async (iframe) => {
+      iframes.forEach(async (iframe) => {
         if (await iframeTargetsBlockedDomain(iframe)) replaceIframe(iframe);
       });
     }
