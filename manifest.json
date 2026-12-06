@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Cruzader Block",
   "version": "1.0.0",
-  "description": "Bloqueadorh de dominios y palabras clave con censura ASCII y retraso de 24h.",
+  "description": "Cruzader Block is a browser extension that helps users block unwanted content, including keywords, iframes, and media, to enhance their browsing experience.",
   "author": "Shared Ordaz - Bashee Technologies",
   "homepage_url": "https://github.com/sharedordaz/CrusaderBlock",
   "icons": {
