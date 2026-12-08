@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1013">
+  <meta name="description" content="Privacy policy for Cruzader Block by Shared — Bashee Technologies.">
+  <title>Privacy Policy — Cruzader Block</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f1013;
+      --surface: #18191e;
+      --surface-soft: #111216;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f4f4f5;
+      --muted: #a7adb8;
+      --accent: #dc2626;
+      --accent-bright: #ef4444;
+      --accent-muted: rgba(220, 38, 38, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(220, 38, 38, 0.12), transparent 28rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 16, 19, 0.92);
+      backdrop-filter: blur(12px);
+    }
+
+    .topbar-inner,
+    main,
+    footer {
+      width: min(820px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .topbar-inner {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 750;
+      letter-spacing: 0.2px;
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .brand span {
+      color: var(--accent-bright);
+    }
+
+    main {
+      padding: 56px 0 64px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+    }
+
+    .hero-banner {
+      display: block;
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      object-position: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-content {
+      padding: 28px 32px 30px;
+    }
+
+    h1,
+    h2,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 6px;
+      font-size: clamp(1.75rem, 5vw, 2.35rem);
+      line-height: 1.15;
+      letter-spacing: -0.035em;
+    }
+
+    .meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .meta strong {
+      color: var(--text);
+      font-weight: 650;
+    }
+
+    .policy {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.18);
+    }
+
+    section {
+      padding: 26px 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+      scroll-margin-top: 24px;
+    }
+
+    section:last-child {
+      border-bottom: none;
+    }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 1.08rem;
+      line-height: 1.35;
+      letter-spacing: 0.01em;
+    }
+
+    h2::before {
+      content: "";
+      width: 3px;
+      height: 20px;
+      flex: 0 0 auto;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(220, 38, 38, 0.25);
+    }
+
+    p,
+    li {
+      color: #cfd3dc;
+      font-size: 0.97rem;
+    }
+
+    p:last-child,
+    ul:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      margin: 10px 0 16px;
+      padding-left: 20px;
+    }
+
+    li {
+      margin: 6px 0;
+      padding-left: 4px;
+    }
+
+    li::marker {
+      color: var(--accent-bright);
+    }
+
+    a {
+      color: #f5a6a6;
+      text-decoration-color: rgba(239, 68, 68, 0.42);
+      text-underline-offset: 3px;
+      transition: color 140ms ease, text-decoration-color 140ms ease;
+    }
+
+    a:hover {
+      color: #ffffff;
+      text-decoration-color: var(--accent-bright);
+    }
+
+    footer {
+      padding: 0 0 40px;
+      color: var(--muted);
+      font-size: 0.84rem;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .topbar-inner,
+      main,
+      footer {
+        width: min(100% - 24px, 820px);
+      }
+
+      .topbar-inner {
+        min-height: 64px;
+      }
+
+      main {
+        padding: 24px 0 40px;
+      }
+
+      .hero-banner {
+        height: 132px;
+      }
+
+      .hero-content,
+      section {
+        padding: 22px 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://github.com/sharedordaz/CrusaderBlock" aria-label="Cruzader Block on GitHub">
+        <img src="assets/logo.png" alt="">
+        <div>Cruzader <span>Block</span></div>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <header class="hero">
+        <img class="hero-banner" src="assets/banner_400x130_new.jpg" alt="Cruzader Block">
+        <div class="hero-content">
+          <h1>Privacy Policy</h1>
+          <p class="meta"><strong>Last updated:</strong> December 8, 2026</p>
+          <p class="meta"><strong>Developer:</strong> Shared Ordaz — Bashee Technologies (<a href="https://bashee.net">bashee.net</a>)</p>
+        </div>
+      </header>
+
+      <div class="policy">
+        <section>
+          <p>Cruzader Block is designed with a local-first approach to help users manage digital distractions and intentional browsing.</p>
+        </section>
+
+        <section>
+          <h2>1. Data We Store Locally</h2>
+          <p>Cruzader Block stores user preferences and protection state locally in your browser using browser extension storage, including:</p>
+          <ul>
+            <li>Selected blocking categories and enforcement options, such as keyword censorship or closing blocked tabs.</li>
+            <li>Custom domains and custom blocked words added by you.</li>
+            <li>Cooldown timestamps, such as the 24-hour cooldown triggered when disabling protection.</li>
+          </ul>
+          <p>This data stays on your device and is used solely to run the extension's features.</p>
+        </section>
+
+        <section>
+          <h2>2. Browsing Activity and Web Content</h2>
+          <p>To block unwanted sites, filter keywords, or handle blocked iframes and tabs according to your settings, Cruzader Block inspects page URLs, frames, or text locally within your browser session. It does not sell your browsing history or build advertising profiles.</p>
+        </section>
+
+        <section>
+          <h2>3. Third-Party Links and External Resources</h2>
+          <ul>
+            <li><strong>External links:</strong> The extension may include links to external sites, such as <a href="https://bashee.net">Bashee Technologies</a> or a support or donation page like Ko-fi. Visiting those sites is governed by their own privacy policies.</li>
+            <li><strong>Lists and updates:</strong> If the extension fetches block lists or updates from external sources, only standard network requests needed for that functionality are made.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>4. No Sale of Personal Data</h2>
+          <p>Shared / Bashee Technologies does not sell, rent, or trade personal data to third parties.</p>
+        </section>
+
+        <section>
+          <h2>5. Contact</h2>
+          <p>If you have questions about this privacy policy or Cruzader Block, reach out via <a href="https://bashee.net">https://bashee.net</a>.</p>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    © 2026 Shared Ordaz — Bashee Technologies
+  </footer>
+</body>
+</html>
